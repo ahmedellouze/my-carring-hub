@@ -1,9 +1,9 @@
 [submodule "backend"]
-	path = backend
+    path = backend
 	url = git@git.sifast.com:sifast-project/my-caring-hub-backend.git
     branch = master
 
 [submodule "frontend"]
-	path = frontend
+    path = frontend
 	url = git@git.sifast.com:sifast-project/my-caring-hub-frontend.git
     branch = master

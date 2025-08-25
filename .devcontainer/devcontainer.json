@@ -1,0 +1,24 @@
+{
+  "name": "My Caring Hubs - PHP 8.3 Dev",
+  "dockerComposeFile": [
+    "../backend/my-caring-hub-infrastructure/my-caring-hub-dev/docker-compose.yml"
+  ],
+  "service": "php8-my-caring-hub",
+  "workspaceFolder": "/var/www/html",
+  "overrideCommand": false,
+  "settings": {
+    "php.validate.executablePath": "/usr/local/bin/php"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug"
+      ]
+    }
+  },
+  "forwardPorts": [8044, 8045, 8046, 8048, 3344],
+  "remoteUser": "root"
+}
+
+ 

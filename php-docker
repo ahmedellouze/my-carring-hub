@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+container_name="php8-my-caring-hub"
+
+exec docker exec -i "$container_name" php "$@"
+
