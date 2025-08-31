@@ -1,2 +1,8 @@
 
 .vscode/claudesync.json
+
+# Ingea Connect Frontend
+ingea-connect-fo/
+ingea-connect-fo/*
+**/ingea-connect-fo/
+**/ingea-connect-fo/*
