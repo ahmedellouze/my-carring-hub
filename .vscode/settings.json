@@ -1,3 +1,73 @@
 {
-    "CodeGPT.apiKey": "Gemini CLI"
+    "CodeGPT.apiKey": "Gemini CLI",
+    
+    // Configuration PHP pour utiliser le container Docker
+    "php.executablePath": "docker",
+    "php.validate.executablePath": "docker",
+    "php.suggest.basic": false,
+    
+    // Configuration pour exécuter PHP via Docker
+    "php.executablePath": "docker exec php8-my-caring-hub php",
+    "php.validate.executablePath": "docker exec php8-my-caring-hub php",
+    
+    // Configuration des standards PHP
+    "php.sniffer.executablePath": "docker exec php8-my-caring-hub vendor/bin/phpcs",
+    "php.fixer.executablePath": "docker exec php8-my-caring-hub vendor/bin/php-cs-fixer",
+    
+    // Configuration pour les tâches et le debugging
+    "php.debug.executablePath": "docker exec php8-my-caring-hub php",
+    
+    // Configuration des extensions PHP
+    "php.validate.enable": true,
+    "php.validate.run": "onSave",
+    
+    // Configuration pour les fichiers PHP
+    "files.associations": {
+        "*.php": "php"
+    },
+    
+    // Configuration pour les tâches de build
+    "tasks.version": "2.0.0",
+    "tasks.tasks": [
+        {
+            "label": "PHP: Lint",
+            "type": "shell",
+            "command": "docker exec php8-my-caring-hub php -l",
+            "args": ["${file}"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Composer: Install",
+            "type": "shell",
+            "command": "docker exec php8-my-caring-hub composer install",
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Symfony: Console",
+            "type": "shell",
+            "command": "docker exec php8-my-caring-hub php bin/console",
+            "args": ["${input:consoleCommand}"],
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "group": "build"
+        }
+    ],
+    "tasks.inputs": [
+        {
+            "id": "consoleCommand",
+            "description": "Commande Symfony Console",
+            "default": "list",
+            "type": "promptString"
+        }
+    ]
 }

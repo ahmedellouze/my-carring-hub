@@ -63,3 +63,4 @@ if ($httpCode === 201 || $httpCode === 200) {
 } else {
     echo "❌ Erreur lors de la création de la note\n";
 }
+
